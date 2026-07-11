@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Dojo — Кодокандын Жашыруун Китеби</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="book-container">
+        <!-- Китептин ортосу (мукабасы) -->
+        <div class="book-spine"></div>
+
+        <!-- СОЛ ЖАККЫ БАРАК: НАВИГАЦИЯ ЖАНА БАШКАРУУ -->
+        <div class="book-page page-left">
+            <header class="page-header">
+                <div class="ancient-seal">影</div>
+                <h1>SHADOW DOJO</h1>
+                <div class="page-number">бөт. I</div>
+            </header>
+
+            <nav class="book-tabs">
+                <button onclick="switchTab('quest')" id="tab-quest" class="nav-link active">❖ Күндүн Сыноосу</button>
+                <button onclick="switchTab('techniques')" id="tab-techniques" class="nav-link">❖ Ыкмалар Тизмеси</button>
+                <button onclick="switchTab('tactics')" id="tab-tactics" class="nav-link">❖ Чынжырлуу Ыкмалар</button>
+                <button onclick="switchTab('philosophy')" id="tab-philosophy" class="nav-link">❖ Ийилүү Файдасы</button>
+                <button onclick="switchTab('journal')" id="tab-journal" class="nav-link">❖ Каталар Күндөлүгү</button>
+                <button onclick="switchTab('altar')" id="tab-altar" class="nav-link">❖ Курмандык Жайы</button>
+            </nav>
+
+            <div class="page-footer-decor">~ Эски Мастерлердин Насааттары ~</div>
+        </div>
+
+        <!-- ОҢ ЖАККЫ БАРАК: ДИНАМИКАЛЫК МАЗМУН -->
+        <div class="book-page page-right">
+            <div class="page-content-wrapper">
+
+                <!-- 1-БӨЛҮМ: КҮНДҮН СЫНООСУ -->
+                <section id="sect-quest" class="tab-content active">
+                    <h2>Ырым-жырымга Чакыруу</h2>
+                    <p class="book-prose"><span class="drop-cap">Т</span>артип — караңгылыкта да дат баспаган жалгыз курал. Рухуңду жана денеңди чыңдоо үчүн күн сайын ушул баракты ачып, үч машыгуу тапшырмасын аткар.</p>
+                    <button class="btn-parchment" onclick="generateDailyWorkout()">Тапшырма Свитогун Ач</button>
+                    
+                    <div id="workout-box" class="ink-box hidden">
+                        <h3 class="ink-title">Бүгүнкү тапшырмаларың:</h3>
+                        <ul id="workout-list"></ul>
+                        <button class="btn-parchment btn-success" onclick="completeDailyWorkout()">Сыноо Ийгиликтүү Аяктады</button>
+                    </div>
+                </section>
+
+                <!-- 2-БӨЛҮМ: ЫКМАЛАР ТИЗМЕСИ -->
+                <section id="sect-techniques" class="tab-content">
+                    <h2>Кодокан Классификациясы</h2>
+                    <div class="scroll-chapters">
+                        <div class="chapter">
+                            <h3>I. Аси-Вадза (Бут ыкмалары)</h3>
+                            <p class="book-prose"><strong>О-Сото-Гари:</strong> Каршылашыңдын бутунун сырткы жагына кадам ташта. Жадыңды жабыштырып, анын тең салмактуулугун бузуу менен бутун шилтеп чап.</p>
+                            <p class="book-prose"><strong>Ко-Усиро-Гари:</strong> Каршылашың салмагын аркага таштаган учурда, ички жагынан анын согончогун бутуңдун таманы менен илип тарт.</p>
+                        </div>
+                        <div class="chapter">
+                            <h3>II. Коси-Вадза (Бел ыкмалары)</h3>
+                            <p class="book-prose"><strong>О-Госи:</strong> Каршылашыңдын курун бекем кармап, өзүңдүн белиңди анын оордук борборунан төмөн сал да, үстүңөн оодарып ыргыт.</p>
+                        </div>
+                        <div class="chapter">
+                            <h3>III. Тэ-Вадза (Кол ыкмалары)</h3>
+                            <p class="book-prose"><strong>Иппон Сеой-Нагэ:</strong> Бурулушта каршылашыңдын далысын колтукка кыса кармап, алдыга катуу эңкейүү менен аркаңдан ашыра ыргыт.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3-БӨЛҮМ: КОМБИНАЦИЯЛАР -->
+                <section id="sect-tactics" class="tab-content">
+                    <h2>Рэндзоку-Вадза</h2>
+                    <p class="book-prose"><span class="drop-cap">М</span>астер эч качан бир гана ыкма менен чектелбейт. Чыныгы өнөр — алдоочу кыймылдарды жана кыйратуучу айкалыштарды бир чынжырга байлай билүүдө.</p>
+                    <button class="btn-parchment" onclick="generateCombination()">Айкалышкан Тактиканы Түз</button>
+                    
+                    <div id="combo-box" class="ink-box hidden">
+                        <h3 class="ink-title">Тактикалык айкалыш (Комбинация):</h3>
+                        <p id="combo-text" class="combo-result"></p>
+                    </div>
+                </section>
+
+                <!-- 4-БӨЛҮМ: ФИЛОСОФИЯ -->
+                <section id="sect-philosophy" class="tab-content">
+                    <h2>Дзигоро Канонун Насааттары</h2>
+                    <div class="philosophy-card">
+                        <h4>Сэйрёку Дзэнъё (◆)</h4>
+                        <p class="book-prose">Рухий жана дене күчүн эң туура, натыйжалуу колдонуу. Күчкө каршы күч жумшаба — каршылашыңдын өз күчүн өзүнө каршы бур.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <h4>Дзита Кёэй (◆)</h4>
+                        <p class="book-prose">Өз ара жардамдашуу жана бирге гүлдөп-өнгүү. Татамидеги өнөктөшүң душман эмес, ал сенин кемчиликтериңди көрсөткөн күзгү.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <h4>«Дзю» Принципи (◆)</h4>
+                        <p class="book-prose">Жеңишке жетүү үчүн жол бошот (ийилчээк бол). Эгер сени түртсө — артка кадам таштап, өзүңө тарт. Эгер сени тартса — алдыга кадам таштап, түрт.</p>
+                    </div>
+                </section>
+
+                <!-- 5-БӨЛҮМ: КАТАЛАР КҮНДӨЛҮГҮ -->
+                <section id="sect-journal" class="tab-content">
+                    <h2>Кемчиликтер Журналы</h2>
+                    <p class="book-prose">Машыгууда окшобой калган ыкмаларды бул жерге жаз. Катасын мойнуна алган жоокер гана чыныгы күчкө ээ болот.</p>
+                    
+                    <div class="journal-form">
+                        <input type="text" id="error-technique" placeholder="Ыкманын аты (мисалы: О-Госи)">
+                        <textarea id="error-desc" placeholder="Кайсы жери ката болду? (мисалы: Белди толук салбай калдым жана тең салмактуулукту жоготтум)"></textarea>
+                        <button class="btn-parchment" onclick="addErrorRecord()">Катаны Тарыхка Жаз</button>
+                    </div>
+
+                    <ul id="journal-list" class="journal-list"></ul>
+                </section>
+
+                <!-- 6-БӨЛҮМ: КУРМАНДЫК ЖАЙЫ ЖАНА ЖЕТИШКЕНДИКТЕР -->
+                <section id="sect-altar" class="tab-content">
+                    <h2>Ийгиликтер Свитогу</h2>
+                    <div class="altar-stats">
+                        <p><strong>Аяктаган сыноолор:</strong> <span id="stat-streak">0</span></p>
+                        <p><strong>Учурдагы Даражаң:</strong> <span id="stat-rank" style="color: #8b0000;">Ак кур</span></p>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar"><div id="progress-fill"></div></div>
+                    </div>
+
+                    <h3 style="margin-top: 30px; font-family: 'Cinzel', serif; font-size: 1.1rem;">Каармандык Медалдары</h3>
+                    <div class="achievements-grid">
+                        <div class="achieve-item" id="ach-1">
+                            <div class="ach-icon">🏅</div>
+                            <div class="ach-title">Алгачкы Кадам</div>
+                            <div class="ach-desc">1 тапшырманы аткар</div>
+                        </div>
+                        <div class="achieve-item" id="ach-2">
+                            <div class="ach-icon">⚔️</div>
+                            <div class="ach-title">Багынбас Тоо</div>
+                            <div class="ach-desc">7 тапшырманы аткар</div>
+                        </div>
+                        <div class="achieve-item" id="ach-3">
+                            <div class="ach-icon">📜</div>
+                            <div class="ach-title">Кудзуси Мастери</div>
+                            <div class="ach-desc">Жашыл курга жет</div>
+                        </div>
+                    </div>
+
+                    <button class="btn-danger" onclick="resetProgress()" style="margin-top: 25px;">Ийгиликтерди Өчүрүп Сал</button>
+                </section>
+
+            </div>
+            <div class="page-number">бөт. II</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+/* ==========================================================================
+   SHADOW DOJO V6 — DEEP PARCHMENT & ULTIMATE MOBILE RESPONSIVE
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=EB+Garamond:ital,wght@0,500;0,700;1,400&display=swap');
+
+:root {
+    --color-ink: #1e1a15;       /* Чернила */
+    --color-ink-muted: #6e6152;
+    --color-blood: #8b0000;
+    /* Насыщенный, глубокий цвет старой желтой бумаги/пергамента */
+    --color-parchment: #e2c997; 
+    --color-parchment-dark: #d4b883;
+    --shadow-page: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0c0a09;
+    /* Текстура темного дубового стола */
+    background-image: radial-gradient(circle, transparent 30%, #000000 100%);
+    font-family: 'EB Garamond', serif;
+    color: var(--color-ink);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 15px;
+}
+
+/* ГЛАВНЫЙ КНИЖНЫЙ РАЗВОРOT */
+.book-container {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    height: 800px;
+    background-color: var(--color-parchment);
+    /* Наложение текстуры старения и пятен времени */
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.15), transparent 80%),
+        linear-gradient(to right, rgba(0,0,0,0.05), transparent 5%, transparent 95%, rgba(0,0,0,0.05) 100%);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.9);
+    position: relative;
+    border-radius: 6px;
+    border: 10px solid #1a1410; /* Тяжелый кожаный переплет */
+}
+
+/* Корешок Книги (Линия сгиба) */
+.book-spine {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 36px;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        rgba(0,0,0,0.45) 0%, 
+        rgba(0,0,0,0.15) 25%, 
+        rgba(0,0,0,0.6) 50%, 
+        rgba(0,0,0,0.15) 75%, 
+        rgba(0,0,0,0.45) 100%);
+    transform: translateX(-50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* СТРАНИЦЫ КНИГИ */
+.book-page {
+    flex: 1;
+    padding: 45px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow-y: auto;
+    /* Легкий градиент к сгибу страницы */
+    background-image: linear-gradient(to right, rgba(0,0,0,0.02) 90%, rgba(0,0,0,0.07) 100%);
+}
+
+.page-left {
+    border-right: 1px solid rgba(0,0,0,0.1);
+    background-image: linear-gradient(to left, rgba(0,0,0,0.02) 90%, rgba(0,0,0,0.07) 100%);
+}
+
+.page-content-wrapper {
+    width: 100%;
+}
+
+/* ШРИФТЫ */
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+    color: var(--color-blood);
+    text-align: center;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.2);
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--color-blood);
+    border-bottom: 1px dashed var(--color-ink-muted);
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+}
+
+.ancient-seal {
+    font-size: 2.2rem;
+    text-align: center;
+    color: var(--color-blood);
+    line-height: 1;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-number {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--color-ink-muted);
+    text-align: center;
+    margin-top: 10px;
+}
+
+.book-prose {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    text-align: justify;
+    color: #221c16;
+}
+
+.drop-cap {
+    font-family: 'Cinzel', serif;
+    font-size: 3.2rem;
+    float: left;
+    line-height: 0.75;
+    padding-right: 10px;
+    color: var(--color-blood);
+    font-weight: 900;
+}
+
+/* НАВИГАЦИЯ */
+.book-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 30px 0;
+}
+
+.nav-link {
+    background: transparent;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    text-align: left;
+    cursor: pointer;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #fff;
+    background-color: var(--color-blood);
+    padding-left: 22px;
+}
+
+.page-footer-decor {
+    text-align: center;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--color-ink-muted);
+}
+
+/* ВКЛАДКИ */
+.tab-content {
+    display: none;
+    animation: pageTurn 0.35s ease-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes pageTurn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ЧЕРНИЛЬНЫЕ БЛОКИ И ФОРМЫ */
+.ink-box {
+    background: var(--color-parchment-dark);
+    border: 1px solid var(--color-ink-muted);
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.ink-title {
+    font-family: 'Cinzel', serif;
+    margin-bottom: 10px;
+}
+
+.btn-parchment {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--color-parchment-dark);
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+.btn-parchment:hover {
+    background-color: var(--color-blood);
+    color: #fff;
+    border-color: var(--color-blood);
+}
+
+.btn-success { background-color: #c4d4be; border-color: #4a6341; }
+.btn-success:hover { background-color: #4a6341; }
+.btn-danger { background: transparent; border: 1px dashed var(--color-blood); color: var(--color-blood); padding: 6px 12px; cursor: pointer; font-family: 'Cinzel', serif; }
+
+.journal-form input, .journal-form textarea {
+    width: 100%;
+    padding: 12px;
+    background: var(--color-parchment-dark);
+    border: 1px solid var(--color-ink-muted);
+    font-family: 'EB Garamond', serif;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    color: var(--color-ink);
+}
+
+.journal-item {
+    background: rgba(0,0,0,0.04);
+    border-left: 4px solid var(--color-blood);
+    padding: 12px;
+    margin-top: 10px;
+}
+
+/* АЧИВКИ */
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.achieve-item {
+    background: var(--color-parchment-dark);
+    border: 1px solid rgba(0,0,0,0.15);
+    padding: 10px 5px;
+    text-align: center;
+    opacity: 0.25;
+    filter: grayscale(100%);
+}
+
+.achieve-item.unlocked {
+    opacity: 1;
+    filter: grayscale(0%);
+    border-color: var(--color-blood);
+}
+
+.ach-icon { font-size: 1.4rem; }
+.ach-title { font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: bold; }
+.ach-desc { font-size: 0.7rem; color: var(--color-ink-muted); }
+
+.progress-bar { background: #cfb98f; height: 10px; border: 1px solid var(--color-ink-muted); margin-top: 8px;}
+#progress-fill { background: var(--color-blood); height: 100%; width: 0%; transition: width 0.4s ease; }
+
+/* Кастомный скроллбар */
+.book-page::-webkit-scrollbar { width: 5px; }
+.book-page::-webkit-scrollbar-thumb { background: var(--color-ink-muted); }
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ (Любые iPhone, Android и планшеты)
+   ========================================================================== */
+@media (max-width: 900px) {
+    body {
+        padding: 5px;
+    }
+
+    .book-container {
+        flex-direction: column; /* Страницы ложатся друг под друга */
+        height: auto;
+        min-height: calc(100vh - 10px);
+        border: 4px solid #1a1410; /* Уменьшаем рамку переплета */
+    }
+
+    .book-spine {
+        /* Превращаем центральный корешок в горизонтальный разделитель */
+        left: 0;
+        top: auto;
+        bottom: 50%; 
+        width: 100%;
+        height: 20px;
+        transform: translateY(50%);
+        background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%);
+        display: none; /* Скрываем на мобилках для чистоты экрана */
+    }
+
+    .book-page {
+        flex: none;
+        width: 100%;
+        height: auto;
+        padding: 30px 20px;
+        overflow-y: visible; /* Убираем двойные скроллы */
+    }
+
+    .page-left {
+        border-right: none;
+        border-bottom: 2px dashed var(--color-ink-muted); /* Разделение страниц */
+    }
+
+    /* Адаптируем кнопки меню под тач-нажатия пальцем */
+    .book-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Меню в 2 колонки на кнопках */
+        gap: 8px;
+        margin: 20px 0;
+    }
+
+    .nav-link {
+        font-size: 0.85rem;
+        padding: 10px;
+        text-align: center;
+        border: 1px solid rgba(0,0,0,0.15);
+        background: rgba(0,0,0,0.03);
+    }
+    
+    .nav-link:hover, .nav-link.active {
+        padding-left: 10px; /* Сбрасываем сдвиг текста */
+    }
+
+    /* Сетка достижений на смартфонах */
+    .achievements-grid {
+        grid-template-columns: 1fr; /* Ачивки выстраиваются в один ряд */
+        gap: 10px;
+    }
+
+    .achieve-item {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .ach-icon {
+        margin-bottom: 0;
+    }
+
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.3rem; }
+    .book-prose { font-size: 1.1rem; text-align: left; }
+}
+
+@media (max-width: 480px) {
+    /* Для ультра-маленьких экранов (старые iPhone SE и т.д.) */
+    .book-tabs {
+        grid-template-columns: 1fr; /* Меню в одну колонку */
+    }
+}
