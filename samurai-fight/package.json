@@ -8,7 +8,8 @@
     "audio": "node scripts/audio.mjs",
     "qc": "node scripts/qc.mjs",
     "preview": "node scripts/render.mjs preview",
-    "render": "node scripts/render.mjs final"
+    "render": "node scripts/render.mjs final",
+    "render:stickman": "STYLE=stickman node scripts/render.mjs final"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.551",

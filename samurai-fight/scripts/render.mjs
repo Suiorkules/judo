@@ -1,4 +1,5 @@
 // node scripts/render.mjs preview | final | stills 0,17,120 [scale]
+// STYLE=stickman renders the stickman version of the same fight.
 import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition, openBrowser } from '@remotion/renderer';
 import { existsSync, mkdirSync, renameSync } from 'node:fs';
@@ -16,8 +17,10 @@ const common = { browserExecutable, chromiumOptions, timeoutInMilliseconds: 2400
 
 const serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.js'), publicDir: path.join(root, 'public') });
 const sound = existsSync(path.join(root, 'public/fight.wav'));
-const inputProps = { sound };
-const composition = await selectComposition({ serveUrl, id: 'SamuraiFight', inputProps, ...common });
+const look = process.env.STYLE === 'stickman' ? 'stickman' : 'samurai';
+const name = `${look}-fight`;
+const inputProps = { sound, look };
+const composition = await selectComposition({ serveUrl, id: look === 'stickman' ? 'StickmanFight' : 'SamuraiFight', inputProps, ...common });
 mkdirSync(path.join(root, 'out/frames'), { recursive: true });
 
 if (mode === 'stills') {
@@ -37,7 +40,7 @@ if (mode === 'stills') {
   await renderMedia({
     serveUrl, composition, inputProps, ...common,
     codec: 'h264',
-    outputLocation: path.join(root, final ? 'out/samurai-fight.mp4' : 'out/preview.mp4'),
+    outputLocation: path.join(root, final ? `out/${name}.mp4` : 'out/preview.mp4'),
     scale: final ? 1 : 1 / 3,
     crf: final ? 17 : 23,
     pixelFormat: 'yuv420p',
@@ -52,7 +55,7 @@ if (mode === 'stills') {
   });
   // AAC pads the audio by a few milliseconds: trim the file to exactly 5.000 s
   if (final && sound) {
-    const out = path.join(root, 'out/samurai-fight.mp4');
+    const out = path.join(root, `out/${name}.mp4`);
     const tmp = path.join(root, 'out/frames/mux.mp4');
     const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', out, '-i', path.join(root, 'public/fight.wav'),
       '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-t', '5', '-movflags', '+faststart', tmp]);

@@ -48,3 +48,13 @@ drops, blades passing through each other and body or arm intersections.
 `state` is the solved rig (joint positions and rotations, fists, sword). A model with
 its own skeleton can be driven by implementing the same `apply`, mapping its bones to
 the names in `src/rig.js` and matching the proportions in `L` and `BIND`.
+
+## Stickman version
+
+The same fight with stickman fighters (`src/stickman.js`). Choreography, camera,
+effects and sound are shared with the samurai version.
+
+```bash
+npm run render:stickman   # writes out/stickman-fight.mp4
+```
+

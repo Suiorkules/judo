@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { SUN_DIR, rimUniforms, INK } from './toon.js';
 import { buildSamurai } from './characters.js';
+import { buildStickman } from './stickman.js';
 import { buildEnvironment } from './environment.js';
 import { bakeSim, buildRibbons } from './sim.js';
 import { buildEffects } from './effects.js';
@@ -25,7 +26,8 @@ const VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(positi
 const pass = (fragmentShader, uniforms, extra = {}) =>
   new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader, uniforms, depthTest: false, depthWrite: false, ...extra });
 
-export function createFightRenderer(canvas, width, height) {
+export function createFightRenderer(canvas, width, height, look = 'samurai') {
+  const stick = look === 'stickman';
   const gl = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   gl.setPixelRatio(1);
   gl.setSize(width, height, false);
@@ -38,9 +40,11 @@ export function createFightRenderer(canvas, width, height) {
   const camera = new THREE.PerspectiveCamera(45, width / height, 0.08, 400);
   buildEnvironment(scene);
 
-  const fighters = { A: buildSamurai('A'), B: buildSamurai('B') };
+  const build = stick ? buildStickman : buildSamurai;
+  const fighters = { A: build('A'), B: build('B') };
   scene.add(fighters.A.group, fighters.B.group);
-  const ribbons = buildRibbons(bakeSim());
+  // a stickman wears only the headband: no hair, sleeves or coat tails
+  const ribbons = buildRibbons(bakeSim(), stick ? (s) => s.name.startsWith('band') : undefined);
   scene.add(ribbons.group);
   const fx = buildEffects(events, timing.tau);
   scene.add(fx.leaves);

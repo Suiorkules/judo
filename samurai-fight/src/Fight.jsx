@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender } from 'remotion';
 import { createFightRenderer } from './renderer.js';
 
-export const Fight = ({ sound = true }) => {
+export const Fight = ({ sound = true, look = 'samurai' }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const canvas = useRef(null);
@@ -15,13 +15,13 @@ export const Fight = ({ sound = true }) => {
 
   useLayoutEffect(() => {
     if (!engine.current) {
-      engine.current = createFightRenderer(canvas.current, w, h);
+      engine.current = createFightRenderer(canvas.current, w, h, look);
       engine.current.render(frame);
       continueRender(boot);
       return;
     }
     engine.current.render(frame);
-  }, [frame, w, h, boot]);
+  }, [frame, w, h, look, boot]);
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#1d1440' }}>

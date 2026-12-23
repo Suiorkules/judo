@@ -169,7 +169,7 @@ function buildHead(who, pal, mats) {
   return head;
 }
 
-function buildKatana(pal) {
+export function buildKatana(pal) {
   const g = new THREE.Group();
   const steel = toon(pal.blade, { outline: 0.0026, rim: 0.45, rimColor: '#ffffff', emissive: '#10141f' });
   // blade: diamond cross-section, +Y along the blade, +Z = edge

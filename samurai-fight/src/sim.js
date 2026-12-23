@@ -151,7 +151,7 @@ export function bakeSim() {
 }
 
 /** Meshes for every ribbon; `update(f, state)` moves them to the baked shape. */
-export function buildRibbons(sim) {
+export function buildRibbons(sim, only = () => true) {
   const group = new THREE.Group();
   const items = sim.specs.map((spec) => {
     const mat = toon(spec.color, { outline: spec.tube ? 0.0028 : 0.0022, rim: 0.6, side: THREE.DoubleSide });
@@ -172,6 +172,7 @@ export function buildRibbons(sim) {
     m.frustumCulled = false;
     m.castShadow = true;
     group.add(m);
+    m.visible = only(spec);
     let edge = null;
     if (spec.edge) {
       // trim line along the free hem
