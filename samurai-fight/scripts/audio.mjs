@@ -166,7 +166,7 @@ for (let i = 0; i < N; i++) {
   R[i] = Math.tanh(R[i] * 1.15) * fade;
   peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
 }
-const gain = 0.89 / peak;
+const gain = 0.76 / peak;
 const data = Buffer.alloc(44 + N * 4);
 data.write('RIFF', 0);
 data.writeUInt32LE(36 + N * 4, 4);

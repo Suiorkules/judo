@@ -1,7 +1,8 @@
 // node scripts/render.mjs preview | final | stills 0,17,120 [scale]
 import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition, openBrowser } from '@remotion/renderer';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, renameSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -49,5 +50,13 @@ if (mode === 'stills') {
     },
     onBrowserLog: (l) => l.type === 'error' && console.log('browser:', l.text),
   });
+  // AAC pads the audio by a few milliseconds: trim the file to exactly 5.000 s
+  if (final && sound) {
+    const out = path.join(root, 'out/samurai-fight.mp4');
+    const tmp = path.join(root, 'out/frames/mux.mp4');
+    const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', out, '-i', path.join(root, 'public/fight.wav'),
+      '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-t', '5', '-movflags', '+faststart', tmp]);
+    if (r.status === 0) renameSync(tmp, out);
+  }
   console.log('done', `${((Date.now() - started) / 1000).toFixed(0)}s`);
 }
