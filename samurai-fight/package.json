@@ -1,0 +1,22 @@
+{
+  "name": "samurai-fight",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.js",
+    "audio": "node scripts/audio.mjs",
+    "qc": "node scripts/qc.mjs",
+    "preview": "node scripts/render.mjs preview",
+    "render": "node scripts/render.mjs final"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.180.0"
+  }
+}
